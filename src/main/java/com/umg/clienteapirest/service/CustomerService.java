@@ -17,7 +17,7 @@ import java.io.InputStream;
 import java.util.List;
 
 public class CustomerService {
-    private static final String BASE_URL = "https://apirest2025umg.onrender.com/api/customer";
+    private static final String BASE_URL = "https://apiclient-xxi0.onrender.com/api/customer";
     private static final ObjectMapper mapper = new ObjectMapper();
 
     // GET clientes
@@ -34,6 +34,16 @@ public class CustomerService {
     public Customer createCustomer(Customer c) throws Exception {
         try (CloseableHttpClient client = HttpClients.createDefault()) {
             HttpPost request = new HttpPost(BASE_URL + "/create");
+            
+            if(c.getIngreso()==null || c.getIngreso().isEmpty()){
+                String now = java.time.Instant.now().toString();
+                c.setIngreso(now);
+            }
+            
+            if(c.isStatus()!=true){
+                c.setStatus(true);
+            }
+            
             String json = mapper.writeValueAsString(c);
 
             request.setEntity(EntityBuilder.create()
